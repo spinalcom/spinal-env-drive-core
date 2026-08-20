@@ -1,3 +1,27 @@
+/*
+ * Copyright 2026 SpinalCom - www.spinalcom.com
+ * 
+ * This file is part of SpinalCore.
+ * 
+ * Please read all of the following terms and conditions
+ * of the Free Software license Agreement ("Agreement")
+ * carefully.
+ * 
+ * This Agreement is a legally binding contract between
+ * the Licensee (as defined below) and SpinalCom that
+ * sets forth the terms and conditions that govern your
+ * use of the Program. By installing and/or using the
+ * Program, you agree to abide by all the terms and
+ * conditions stated or referenced herein.
+ * 
+ * If you do not agree to abide by these terms and
+ * conditions, do not demonstrate your acceptance and do
+ * not install or use the Program.
+ * You should have received a copy of the license along
+ * with this file. If not, see
+ * <http://resources.spinalcom.com/licenses.pdf>.
+ */
+
 require("spinal-core-connectorjs");
 
 /**
@@ -28,7 +52,7 @@ class SpinalDrive_App {
    * @param {any} params
    * @memberof SpinalDrive_App
    */
-  action() {}
+  action() { }
 
   log(model, username, actiontype) {
     let datestr = Date.now();
@@ -136,6 +160,25 @@ SpinalDrive_App._log = (file, tab) => {
 };
 
 SpinalDrive_App._pushLog = (logsModel, tab) => {
+  // remove old records from logsModel > 2 years
+  let twoYearsAgo = new Date();
+  twoYearsAgo.setFullYear(twoYearsAgo.getFullYear() - 2);
+  let twoYearsAgoTimestamp = twoYearsAgo.getTime();
+
+
+  const logToRemove = [];
+  for (let i = logsModel.length - 1; i >= 0; i--) {
+    if (logsModel[i].date.get() < twoYearsAgoTimestamp) {
+      logToRemove.push(logsModel[i]);
+    }
+  }
+  for (let i = 0; i < logToRemove.length; i++) {
+    const index = logsModel.indexOf(logToRemove[i]);
+    if (index > -1) {
+      logsModel.splice(index, 1);
+    }
+  }
+
   logsModel.push(tab);
 };
 
