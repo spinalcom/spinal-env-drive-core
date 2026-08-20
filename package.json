@@ -1,21 +1,13 @@
 {
   "name": "spinal-env-drive-core",
-  "version": "v1.0.2",
+  "version": "v1.1.0",
   "description": "core class to create and add plugin in spinaldrive",
   "main": "index.js",
   "dependencies": {
-    "spinal-core-connectorjs":
-      "git+https://github.com/spinalcom/spinal-core-connectorjs.git"
+    "spinal-core-connectorjs": "git+https://github.com/spinalcom/spinal-core-connectorjs.git"
   },
   "devDependencies": {},
-  "bin": {
-    "create_plugin_template": "create_plugin_template.js"
-  },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "postinstall": "npm run create_plugin_template",
-    "create_plugin_template": "create_plugin_template"
-  },
+  "scripts": {},
   "author": "Laurent HA TAM DAN",
   "license": "SEE LICENSE IN license.pdf"
 }
