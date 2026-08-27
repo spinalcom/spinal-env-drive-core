@@ -42,7 +42,7 @@ class SpinalDrive_Env {
         return app.is_shown(d);
       })
       .sort(function(a, b) {
-        return a.order_priority < b.order_priority;
+        return a.order_priority - b.order_priority;
       });
   }
 }
