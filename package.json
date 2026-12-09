@@ -9,5 +9,8 @@
   "devDependencies": {},
   "scripts": {},
   "author": "Laurent HA TAM DAN",
-  "license": "SEE LICENSE IN license.pdf"
+  "license": "SEE LICENSE IN license.pdf",
+  "engines": {
+    "node": ">=24"
+  }
 }
